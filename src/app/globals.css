@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ocean: #0c3b53;
+  --ocean-light: #1d6688;
+  --sunset: #e2703a;
+  --sunset-light: #f0935f;
+  --sand: #fbf3e7;
+  --sand-deep: #f3e6d2;
+  --fynbos: #4f7a5c;
+  --fynbos-light: #7aa787;
+  --ink: #1b2a30;
+
+  --background: var(--sand);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ocean: var(--ocean);
+  --color-ocean-light: var(--ocean-light);
+  --color-sunset: var(--sunset);
+  --color-sunset-light: var(--sunset-light);
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-fynbos: var(--fynbos);
+  --color-fynbos-light: var(--fynbos-light);
+  --color-ink: var(--ink);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading), serif;
+}
+
+::selection {
+  background: var(--sunset);
+  color: var(--sand);
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(226, 112, 58, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(226, 112, 58, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(226, 112, 58, 0); }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.animate-gentle-pulse {
+  animation: gentle-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes route-dash {
+  to { stroke-dashoffset: -40; }
+}
+
+.animate-route-dash {
+  animation: route-dash 1.6s linear infinite;
 }
